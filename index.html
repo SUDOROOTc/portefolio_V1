@@ -6,23 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DJOBO Cherif | Développeur Full Stack & Génie Logiciel</title>
     <meta name="description"
-        content="Portfolio de DJOBO BOUKARI Amed Cherif, Développeur Full Stack spécialisé en PHP, Python, et Flutter.">
+        content="Portfolio de DJOBO BOUKARI Amed Cherif, développeur Full Stack (Python/Django, PHP/Laravel, Flutter) basé à Ouagadougou, Burkina Faso.">
+    <meta name="theme-color" content="#FDE8D3">
+    <link rel="canonical" href="https://djoboboukaricherif.me/">
+
+    <!-- Aperçu lors du partage (LinkedIn, WhatsApp, X...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://djoboboukaricherif.me/">
+    <meta property="og:title" content="DJOBO Cherif | Développeur Full Stack">
+    <meta property="og:description"
+        content="Développeur Full Stack : APIs Django REST, applications web Laravel et mobiles Flutter. Découvrez mes projets.">
+    <meta property="og:image" content="https://djoboboukaricherif.me/assets/img/photo_cv2.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Active les animations uniquement si le JS fonctionne -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <link rel="stylesheet" href="style2.css">
     <!-- Google Fonts: Outfit pour les titres, Inter pour le corps -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- GSAP pour les animations avancées -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 
 <body>
     <!-- Header / Navigation -->
     <header class="header">
-        <a href="#" class="logo">DJOBO<span class="dot">.</span></a>
+        <a href="#accueil" class="logo" aria-label="Retour à l'accueil">DJOBO<span class="dot">.</span></a>
 
-        <nav class="navbar" id="navbar">
+        <nav class="navbar" id="navbar" aria-label="Navigation principale">
             <a href="#accueil" class="active">Accueil</a>
             <a href="#a-propos">Expertise</a>
             <a href="#experience">Expérience</a>
@@ -30,427 +46,540 @@
             <a href="#videos">Démos</a>
             <a href="#certifications">Certifications</a>
             <a href="#contact" class="nav-cta">Me Contacter</a>
-            <a href="assets/img/CV_DJOBO_Cherif_Amed_V1_FINAL.pdf" target="_blank" class="nav-cv">Mon CV <i
-                    class="fas fa-download"></i></a>
+            <a href="assets/pdf/CV_DJOBO_Cherif_Amed.pdf" target="_blank" rel="noopener" class="nav-cv">Mon CV
+                <i class="fas fa-download" aria-hidden="true"></i></a>
         </nav>
 
-        <div class="menu-icon" id="menu-icon">
-            <i class="fas fa-bars"></i>
-        </div>
+        <button type="button" class="menu-icon" id="menu-icon" aria-label="Ouvrir le menu" aria-expanded="false"
+            aria-controls="navbar">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
     </header>
 
-    <!-- Accueil / Hero Section -->
-    <section class="accueil" id="accueil">
-        <div class="accueil-container">
-            <div class="accueil-content scroll-reveal">
-                <span class="badge">Disponible pour des opportunités</span>
-                <h1 id="hero-title">Construisons <span class="accent-text">des</span> expériences <br> <span class="accent-text">Web &amp; Mobile</span> d’exception.</h1>
-                <p class="role-description">
-                    Je suis <strong>DJOBO BOUKARI Amed Cherif</strong>, étudiant en 3ème année de Génie Logiciel (Licence 3).
-                    Passionné par la tech et avide de progression, je transforme chaque défi en une solution
-                    <strong>innovante</strong>.
+    <main>
+        <!-- Accueil / Hero Section -->
+        <section class="accueil" id="accueil">
+            <div class="accueil-container">
+                <div class="accueil-content scroll-reveal">
+                    <span class="badge">Disponible pour des opportunités</span>
+                    <h1 id="hero-title">Construisons <span class="accent-text">des</span> expériences <br> <span
+                            class="accent-text">Web &amp; Mobile</span> d’exception.</h1>
+                    <p class="role-description">
+                        Je suis <strong>DJOBO BOUKARI Amed Cherif</strong>, étudiant en 3ème année de Génie Logiciel
+                        (Licence 3) et développeur Full Stack orienté <strong>backend</strong>.
+                        Passionné par la tech et avide de progression, je transforme chaque défi en une solution
+                        <strong>innovante</strong>.
+                    </p>
+
+                    <div class="cta-group">
+                        <a href="#projets" class="btn primary-btn" data-magnetic>Voir mes travaux <i
+                                class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="#contact" class="btn secondary-btn" data-magnetic>Me contacter</a>
+                    </div>
+
+                    <div class="social-hero">
+                        <a href="https://github.com/SUDOROOTc" target="_blank" rel="noopener" aria-label="GitHub"><i
+                                class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="https://www.linkedin.com/in/cherifAmed/" target="_blank" rel="noopener"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="mailto:djoboboukari35@gmail.com" aria-label="Email"><i class="fas fa-envelope"
+                                aria-hidden="true"></i></a>
+                        <a href="https://wa.me/22666248140" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="accueil-image scroll-reveal">
+                    <div class="photo-wrapper">
+                        <picture>
+                            <source srcset="assets/img/photo_cv2.webp" type="image/webp">
+                            <img src="assets/img/photo_cv2.jpg" alt="Portrait de DJOBO Cherif" width="800"
+                                height="800" fetchpriority="high">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Expertise (A Propos & Stack) -->
+        <section class="a-propos" id="a-propos">
+            <div class="section-header">
+                <h2 class="heading text-reveal">Mon <span class="accent-text">Expertise</span></h2>
+                <p class="sub-heading text-reveal">Une approche technique rigoureuse couplée à une sensibilité UX.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card scroll-reveal">
+                    <div class="icon-box"><i class="fas fa-server" aria-hidden="true"></i></div>
+                    <h3>Back-End</h3>
+                    <p>APIs REST robustes, logique métier, sécurité et gestion de données.</p>
+                    <div class="tech-icons">
+                        <i class="fab fa-python" title="Python" aria-label="Python"></i>
+                        <span class="tech-badge">Django REST</span>
+                        <i class="fab fa-php" title="PHP" aria-label="PHP"></i>
+                        <i class="fab fa-laravel" title="Laravel" aria-label="Laravel"></i>
+                        <i class="fas fa-database" title="SQL / MySQL" aria-label="SQL"></i>
+                    </div>
+                </div>
+
+                <div class="skill-card scroll-reveal">
+                    <div class="icon-box"><i class="fas fa-code" aria-hidden="true"></i></div>
+                    <h3>Front-End</h3>
+                    <p>Création d'interfaces réactives, modernes et responsive.</p>
+                    <div class="tech-icons">
+                        <i class="fab fa-html5" title="HTML5" aria-label="HTML5"></i>
+                        <i class="fab fa-css3-alt" title="CSS3" aria-label="CSS3"></i>
+                        <i class="fab fa-js" title="JavaScript" aria-label="JavaScript"></i>
+                        <span class="tech-badge">PWA</span>
+                    </div>
+                </div>
+
+                <div class="skill-card scroll-reveal">
+                    <div class="icon-box"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
+                    <h3>Mobile</h3>
+                    <p>Développement d'applications multiplateformes.</p>
+                    <div class="tech-icons">
+                        <span class="tech-badge">Flutter</span>
+                        <span class="tech-badge">Dart</span>
+                    </div>
+                </div>
+
+                <div class="skill-card scroll-reveal">
+                    <div class="icon-box"><i class="fas fa-tools" aria-hidden="true"></i></div>
+                    <h3>DevOps & Outils</h3>
+                    <p>Tests, versionnement, conteneurs et déploiement.</p>
+                    <div class="tech-icons">
+                        <i class="fab fa-git-alt" title="Git" aria-label="Git"></i>
+                        <i class="fab fa-github" title="GitHub" aria-label="GitHub"></i>
+                        <i class="fab fa-docker" title="Docker" aria-label="Docker"></i>
+                        <span class="tech-badge">Postman</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Expérience -->
+        <section class="experience" id="experience">
+            <div class="section-header">
+                <h2 class="heading text-reveal">Mon <span class="accent-text">Expérience</span></h2>
+                <p class="sub-heading text-reveal">Parcours professionnel et stages.</p>
+            </div>
+
+            <div class="experience-container">
+                <div class="exp-card scroll-reveal">
+                    <div class="exp-left">
+                        <div class="exp-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+                        <div class="exp-line"></div>
+                    </div>
+                    <div class="exp-content">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Stagiaire Développeur Backend</h3>
+                                <p class="exp-company"><i class="fas fa-building" aria-hidden="true"></i>
+                                    NoorNextGen IT</p>
+                            </div>
+                            <span class="exp-badge">Stage</span>
+                        </div>
+                        <p class="exp-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Juillet — Octobre
+                            2026 • Ouagadougou, Burkina Faso</p>
+                        <ul class="exp-tasks">
+                            <li>Développement du backend de <strong>NoorCargo</strong>, plateforme SaaS de gestion de
+                                fret aérien et maritime (en production)</li>
+                            <li>Conception et développement d'APIs REST avec Django REST Framework</li>
+                            <li>Tests unitaires et intégration avec la méthodologie TDD</li>
+                            <li>Documentation et test des endpoints avec Postman</li>
+                            <li>Participation aux revues de code et aux sprints Agile</li>
+                        </ul>
+                        <div class="exp-tags">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>REST API</span>
+                            <span>TDD</span>
+                            <span>Postman</span>
+                        </div>
+                        <a href="assets/pdf/attestation_stage_noornextgenit.pdf" target="_blank" rel="noopener"
+                            class="link-small exp-proof"><i class="fas fa-file-pdf" aria-hidden="true"></i> Voir
+                            l'attestation de stage</a>
+                    </div>
+                </div>
+                <div class="exp-card scroll-reveal">
+                    <div class="exp-left">
+                        <div class="exp-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                        <div class="exp-line"></div>
+                    </div>
+                    <div class="exp-content">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Développeur Web & Mobile</h3>
+                                <p class="exp-company"><i class="fas fa-building" aria-hidden="true"></i> Diaspora
+                                    Holding</p>
+                            </div>
+                            <span class="exp-badge">Stage</span>
+                        </div>
+                        <p class="exp-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2024 • Ouagadougou,
+                            Burkina Faso</p>
+                        <ul class="exp-tasks">
+                            <li>Développement de la plateforme de gestion de livraisons avec suivi en temps réel</li>
+                            <li>Implémentation des rôles utilisateurs multiples (admin, livreur, client)</li>
+                            <li>Développement de l'outil SmartScan via OCR et IA pour automatiser la saisie de bons de
+                                livraison</li>
+                            <li>Intégration d'APIs externes et gestion de base de données MySQL</li>
+                        </ul>
+                        <div class="exp-tags">
+                            <span>PHP</span>
+                            <span>Python</span>
+                            <span>MySQL</span>
+                            <span>OCR</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Projets (Déployés / Majeurs) -->
+        <section class="projets" id="projets">
+            <div class="section-header">
+                <h2 class="heading text-reveal">Projets <span class="accent-text">Phares</span></h2>
+                <p class="sub-heading text-reveal">Une sélection de mes travaux, dont certains sont en cours de
+                    développement. Pour les projets non encore déployés, des démonstrations vidéo sont disponibles
+                    ci-dessous.</p>
+            </div>
+
+            <div class="projets-container">
+
+                <!-- Projet: NoorCargo -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/apercu_noorcargo.webp" type="image/webp">
+                            <img src="assets/img/apercu_noorcargo.png"
+                                alt="Aperçu de NoorCargo : suivi d'un colis de la Chine au Burkina Faso" width="1200"
+                                height="552" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Logistique • SaaS <span class="status-badge prod-badge">En
+                                production</span></div>
+                        <h3>NoorCargo</h3>
+                        <p>Logiciel de gestion pour les entreprises cargo (fret aérien et maritime) : routes, tarifs,
+                            suivi des colis par statut, paiement mobile money et notifications WhatsApp aux clients.</p>
+
+                        <div class="tags">
+                            <span>Python</span><span>Django REST</span><span>API REST</span><span>Paiement
+                                mobile</span><span>Backend</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://noorcargo.noornextgenit.com/" target="_blank" rel="noopener"
+                                class="btn-text">Voir la plateforme <i class="fas fa-external-link-alt"
+                                    aria-hidden="true"></i></a>
+                            <span class="private-repo-text"><i class="fas fa-lock" aria-hidden="true"></i> Code privé —
+                                projet d'entreprise</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: CafeRestau Noodo -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/caferestonoodo.webp" type="image/webp">
+                            <img src="assets/img/caferestonoodo.png" alt="Aperçu de CafeRestau Noodo" width="1200"
+                                height="570" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Restauration • Web App <span class="status-badge">En cours</span></div>
+                        <h3>CafeRestau Noodo</h3>
+                        <p>Plateforme e-commerce Laravel développée pour un client réel (restauratrice), en équipe de 4
+                            développeurs. Permet de consulter les plats, ajouter au panier, puis commander via
+                            redirection WhatsApp avec message prérempli (plats, prix, infos). Environnement de
+                            développement conteneurisé avec Docker et Laravel Sail.</p>
+                        <div class="tags">
+                            <span>Laravel</span><span>PHP</span><span>Docker</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://caferestaunoodo.bf/" target="_blank" rel="noopener" class="btn-text">Voir
+                                le Site <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                            <span class="private-repo-text"><i class="fas fa-lock" aria-hidden="true"></i> Repo privé —
+                                projet client</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: Immo Prestige -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/immo_prestige.webp" type="image/webp">
+                            <img src="assets/img/immo_prestige.png" alt="Aperçu de Immo Prestige" width="1200"
+                                height="575" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Immobilier • Web App</div>
+                        <h3>Immo Prestige</h3>
+                        <p>Plateforme de recherche et de publication de biens immobiliers au Burkina Faso, avec gestion
+                            des annonces et filtres avancés.</p>
+                        <div class="tags">
+                            <span>Django</span><span>Python</span><span>MySQL</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://immoprestige-production.up.railway.app/" target="_blank" rel="noopener"
+                                class="btn-text">Voir le Site <i class="fas fa-external-link-alt"
+                                    aria-hidden="true"></i></a>
+                            <a href="https://github.com/SUDOROOTc/immo_prestige" target="_blank" rel="noopener"
+                                class="icon-link" aria-label="Voir le code de Immo Prestige"><i class="fab fa-github"
+                                    aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: Ousmane Shop -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/ousmane_shop_apercu.webp" type="image/webp">
+                            <img src="assets/img/ousmane_shop_apercu.png" alt="Aperçu du site Ousmane Shop"
+                                width="1200" height="645" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">E-commerce • Site Vitrine</div>
+                        <h3>Ousmane Shop</h3>
+                        <p>Site vitrine moderne conçu pour présenter les produits et l'activité d'une boutique locale.
+                        </p>
+                        <div class="tags">
+                            <span>HTML5</span><span>CSS3</span><span>JS</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://sudorootc.github.io/OUSSMANE_SHOP/index.html" target="_blank"
+                                rel="noopener" class="btn-text">Voir le Site <i class="fas fa-external-link-alt"
+                                    aria-hidden="true"></i></a>
+                            <a href="https://github.com/SUDOROOTc/OUSSMANE_SHOP" target="_blank" rel="noopener"
+                                class="icon-link" aria-label="Voir le code de Ousmane Shop"><i class="fab fa-github"
+                                    aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: Diaspora Holding -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/apercu_diaspora_holding.webp" type="image/webp">
+                            <img src="assets/img/apercu_diaspora_holding.png"
+                                alt="Aperçu de Diaspora Holding Livraison" width="1200" height="645" loading="lazy"
+                                decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Logistique • Web App</div>
+                        <h3>Diaspora Holding Livraison</h3>
+                        <p>Plateforme complète de gestion de livraisons avec suivi en temps réel et rôles utilisateurs
+                            multiples.</p>
+                        <div class="tags">
+                            <span>PHP</span><span>MySQL</span><span>JS</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/SUDOROOTc/diaspora_holding_livraison" target="_blank"
+                                rel="noopener" class="icon-link" aria-label="Voir le code de Diaspora Holding"><i
+                                    class="fab fa-github" aria-hidden="true"></i> <span class="btn-text">Voir le
+                                    code</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: SmartScan -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/appercu_smart_scan.webp" type="image/webp">
+                            <img src="assets/img/appercu_smart_scan.png" alt="Aperçu de SmartScan" width="1200"
+                                height="645" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Data • Automation</div>
+                        <h3>SmartScan</h3>
+                        <p>Outil d'extraction de données via OCR et IA pour automatiser la saisie de bons de livraison.
+                        </p>
+                        <div class="tags">
+                            <span>Python</span><span>OCR</span><span>API</span><span>PHP</span><span>MySQL</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#videos" class="btn-text">Voir la démo <i class="fas fa-play"
+                                    aria-hidden="true"></i></a>
+                            <a href="https://github.com/SUDOROOTc/SmartScan" target="_blank" rel="noopener"
+                                class="icon-link" aria-label="Voir le code de SmartScan"><i class="fab fa-github"
+                                    aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projet: Notly -->
+                <article class="projet-card scroll-reveal">
+                    <div class="card-image">
+                        <picture>
+                            <source srcset="assets/img/apercu_notly.webp" type="image/webp">
+                            <img src="assets/img/apercu_notly.png" alt="Aperçu de Notly" width="1200" height="645"
+                                loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">Productivité • PWA</div>
+                        <h3>Notly</h3>
+                        <p>Application de prise de notes mobile-first avec synchronisation offline/online.</p>
+                        <div class="tags">
+                            <span>PWA</span><span>JS</span><span>PHP</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/SUDOROOTc/NOTLY-PWA" target="_blank" rel="noopener"
+                                class="icon-link" aria-label="Voir le code de Notly"><i class="fab fa-github"
+                                    aria-hidden="true"></i> <span class="btn-text">Voir le code</span></a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Section Vidéos / Démos -->
+        <section class="videos" id="videos">
+            <div class="section-header">
+                <h2 class="heading text-reveal">Démos & <span class="accent-text">Prototypes</span></h2>
+                <p class="sub-heading text-reveal">Exploration de concepts et applications en cours de développement.
                 </p>
-
-                <div class="cta-group">
-                    <a href="#projets" class="btn primary-btn" data-magnetic>Voir mes travaux <i class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="btn secondary-btn" data-magnetic>Me contacter</a>
-                </div>
-
-                <div class="social-hero">
-                    <a href="https://github.com/SUDOROOTc" target="_blank" aria-label="GitHub"><i
-                            class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/cherifAmed/" target="_blank" aria-label="LinkedIn"><i
-                            class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:votre.djoboboukari35@gmail.com" aria-label="Email"><i
-                            class="fas fa-envelope"></i></a>
-                    <a href="https://wa.me/22666248140" target="_blank" aria-label="WhatsApp"><i
-                            class="fab fa-whatsapp"></i></a>
-                </div>
             </div>
 
-            <div class="accueil-image scroll-reveal">
-                <div class="photo-wrapper">
-                    <img src="assets/img/photo_cv2.jpg" alt="DJOBO Cherif">
+            <div class="video-grid">
+                <!-- Vidéo 1: SmartScan -->
+                <div class="video-card scroll-reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/WkDFqeaoUvM" title="Démo SmartScan AI"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>SmartScan AI</h3>
+                        <p>Outil d'automatisation via OCR et Intelligence Artificielle pour la saisie de documents.</p>
+                    </div>
+                </div>
+
+                <!-- Vidéo 2: Fespaco -->
+                <div class="video-card scroll-reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/bgOnq52TNUg" title="Démo application Fespaco"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Fespaco</h3>
+                        <p>Application de gestion et de promotion pour le festival de cinéma africain.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- Optionnel: Ajouter une illustration ou une forme abstraite ici en CSS -->
-        <div class="hero-shape"></div>
-    </section>
+        </section>
 
-    <!-- Section Expertise (A Propos & Stack) -->
-    <section class="a-propos" id="a-propos">
-        <div class="section-header">
-            <h2 class="heading text-reveal">Mon <span class="accent-text">Expertise</span></h2>
-            <p class="sub-heading text-reveal">Une approche technique rigoureuse couplée à une sensibilité UX.</p>
-        </div>
-
-        <div class="skills-grid scroll-reveal">
-            <div class="skill-card">
-                <div class="icon-box"><i class="fas fa-code"></i></div>
-                <h3>Front-End</h3>
-                <p>Création d'interfaces réactives et modernes.</p>
-                <div class="tech-icons">
-                    <i class="fab fa-html5" title="HTML5"></i>
-                    <i class="fab fa-css3-alt" title="CSS3"></i>
-                    <i class="fab fa-js" title="JavaScript"></i>
-                </div>
+        <!-- Section Certifications -->
+        <section class="certifications" id="certifications">
+            <div class="section-header">
+                <h2 class="heading text-reveal">Certifications, <span class="accent-text">Diplômes</span> &
+                    Attestations</h2>
             </div>
 
-            <div class="skill-card">
-                <div class="icon-box"><i class="fas fa-server"></i></div>
-                <h3>Back-End</h3>
-                <p>Logique serveur robuste, APIs REST et gestion de données.</p>
-                <div class="tech-icons">
-                    <i class="fab fa-python" title="Python"></i>
-                    <i class="fas fa-database" title="SQL"></i>
-                    <span class="tech-badge" title="API REST">REST API</span>
+            <div class="certifications-container">
+                <div class="certif-item scroll-reveal">
+                    <div class="certif-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
+                    <div class="certif-details">
+                        <h3>Attestation de stage — Développeur Backend</h3>
+                        <p class="certif-source">NoorNextGen IT • Juillet — Octobre 2026</p>
+                        <a href="assets/pdf/attestation_stage_noornextgenit.pdf" target="_blank" rel="noopener"
+                            class="link-small">Voir l'attestation <i class="fas fa-external-link-alt"
+                                aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="certif-item scroll-reveal">
+                    <div class="certif-icon"><i class="fab fa-python" aria-hidden="true"></i></div>
+                    <div class="certif-details">
+                        <h3>Développement Python — niveau intermédiaire à avancé</h3>
+                        <p class="certif-source">Udemy • 2024</p>
+                        <a href="assets/img/certification_udemy_python.jpg" target="_blank" rel="noopener"
+                            class="link-small">Voir le certificat <i class="fas fa-external-link-alt"
+                                aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="certif-item scroll-reveal">
+                    <div class="certif-icon"><i class="fas fa-university" aria-hidden="true"></i></div>
+                    <div class="certif-details">
+                        <h3>Licence 3 — Génie Logiciel</h3>
+                        <p class="certif-source">En cours</p>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="skill-card">
-                <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Mobile</h3>
-                <p>Développement d'applications natives et multiplateformes.</p>
-                <div class="tech-icons">
-                    <span class="tech-badge" title="Flutter">Flutter</span>
-                    <span class="tech-badge" title="Dart">Dart</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <div class="icon-box"><i class="fas fa-tools"></i></div>
-                <h3>DevOps & Outils</h3>
-                <p>Optimisation du workflow et déploiement.</p>
-                <div class="tech-icons">
-                    <i class="fab fa-git-alt" title="Git"></i>
-                    <i class="fab fa-github" title="GitHub"></i>
-                    <i class="fas fa-terminal" title="Terminal"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Expérience -->
-    <section class="experience" id="experience">
-        <div class="section-header">
-            <h2 class="heading text-reveal">Mon <span class="accent-text">Expérience</span></h2>
-            <p class="sub-heading text-reveal">Parcours professionnel et stages.</p>
-        </div>
-
-        <div class="experience-container scroll-reveal">
-            <div class="exp-card">
-                <div class="exp-left">
-                    <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
-                    <div class="exp-line"></div>
-                </div>
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div>
-                            <h3>Développeur Backend Python/Django</h3>
-                            <p class="exp-company"><i class="fas fa-building"></i> NoorNextGenIT</p>
+        <!-- Section Contact -->
+        <section class="contact" id="contact">
+            <div class="contact-container scroll-reveal">
+                <div class="contact-text">
+                    <h2 class="text-reveal">Parlons de votre prochain projet</h2>
+                    <p class="text-reveal">Je suis toujours à l'écoute de nouveaux défis et opportunités de
+                        collaboration.</p>
+                    <div class="contact-methods">
+                        <div class="method">
+                            <a href="mailto:djoboboukari35@gmail.com" class="mail-link">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <span>djoboboukari35@gmail.com</span>
+                            </a>
                         </div>
-                        <span class="exp-badge">Stage</span>
-                    </div>
-                    <p class="exp-date"><i class="fas fa-calendar-alt"></i> 2025 — 2026 • Ouagadougou, Burkina Faso</p>
-                    <ul class="exp-tasks">
-                        <li>Conception et développement d'APIs REST avec Django REST Framework</li>
-                        <li>Tests unitaires et intégration avec la méthodologie TDD</li>
-                        <li>Documentation et test des endpoints avec Postman</li>
-                        <li>Participation aux revues de code et aux sprints Agile</li>
-                    </ul>
-                    <div class="exp-tags">
-                        <span>Python</span>
-                        <span>Django</span>
-                        <span>REST API</span>
-                        <span>TDD</span>
-                        <span>Postman</span>
-                    </div>
-                </div>
-            </div>
-            <div class="exp-card">
-                <div class="exp-left">
-                    <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
-                    <div class="exp-line"></div>
-                </div>
-                <div class="exp-content">
-                    <div class="exp-header">
-                        <div>
-                            <h3>Développeur Web & Mobile</h3>
-                            <p class="exp-company"><i class="fas fa-building"></i> Diaspora Holding</p>
+                        <div class="method">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>Ouagadougou, Burkina Faso</span>
                         </div>
-                        <span class="exp-badge">Stage</span>
-                    </div>
-                    <p class="exp-date"><i class="fas fa-calendar-alt"></i> 2024 • Ouagadougou, Burkina Faso</p>
-                    <ul class="exp-tasks">
-                        <li>Développement de la plateforme de gestion de livraisons avec suivi en temps réel</li>
-                        <li>Implémentation des rôles utilisateurs multiples (admin, livreur, client)</li>
-                        <li>Développement de l'outil SmartScan via OCR et IA pour automatiser la saisie de bons de livraison</li>
-                        <li>Intégration d'APIs externes et gestion de base de données MySQL</li>
-                    </ul>
-                    <div class="exp-tags">
-                        <span>PHP</span>
-                        <span>Python</span>
-                        <span>MySQL</span>
-                        <span>OCR</span>
-                        <span>JavaScript</span>
+                        <div class="method">
+                            <a href="https://wa.me/22666248140" target="_blank" rel="noopener" class="whatsapp-link">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                <span>+226 66 24 81 40</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <form action="#" class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Votre Nom</label>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="John Compaoré"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Bonjour, j'aimerais discuter..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn full-width"><i class="fab fa-whatsapp"
+                            aria-hidden="true"></i> Envoyer sur WhatsApp</button>
+                </form>
             </div>
-        </div>
-    </section>
-
-    <!-- Section Projets (Déployés / Majeurs) -->
-    <section class="projets" id="projets">
-        <div class="section-header">
-            <h2 class="heading text-reveal">Projets <span class="accent-text">Phares</span></h2>
-            <p class="sub-heading text-reveal">Une sélection de mes travaux, dont certains sont en cours de développement. Pour les
-                projets non encore déployés, des démonstrations vidéo sont disponibles ci-dessous.</p>
-        </div>
-
-        <div class="projets-container">
-
-            <!-- Projet 1: Immo Prestige -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/immo_prestige.png" alt="Aperçu de Immo Prestige">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">Immobilier • Web App</div>
-                    <h3>Immo Prestige</h3>
-                    <p>Plateforme de recherche et de publication de biens immobiliers au Burkina Faso, avec gestion des
-                        annonces et filtres avancés.</p>
-                    <div class="tags">
-                        <span>Django</span><span>Python</span><span>MySQL</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://immoprestige-production.up.railway.app/" target="_blank" class="btn-text">Voir
-                            le Site <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/SUDOROOTc/immo_prestige" target="_blank" class="icon-link"
-                            aria-label="Voir le code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Projet 2: CafeRestau Noodo -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/caferestonoodo.png" alt="Aperçu de CafeRestau Noodo">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">Restauration • Web App <span class="status-badge">En cours</span></div>
-                    <h3>CafeRestau Noodo</h3>
-                    <p>Plateforme e-commerce Laravel développée pour un client réel (restauratrice), en équipe de 4
-                        développeurs. Permet de consulter les plats, ajouter au panier, puis commander via redirection
-                        WhatsApp avec message prérempli (plats, prix, infos). Environnement de développement
-                        conteneurisé avec Docker et Laravel Sail.</p>
-                    <div class="tags">
-                        <span>Laravel</span><span>PHP</span><span>Docker</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://caferestaunoodo.bf/" target="_blank" class="btn-text">Voir le Site <i
-                                class="fas fa-external-link-alt"></i></a>
-                        <span class="private-repo-text"><i class="fas fa-lock"></i> Repo privé — projet client</span>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Projet 3: Ousmane Shop -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/ousmane_shop_apercu.png" alt="Aperçu du site Ousmane Shop">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">E-commerce • Site Vitrine</div>
-                    <h3>Ousmane Shop</h3>
-                    <p>Site vitrine moderne conçu pour présenter les produits et l'activité d'une boutique locale.</p>
-                    <div class="tags">
-                        <span>HTML5</span><span>CSS3</span><span>JS</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://sudorootc.github.io/OUSSMANE_SHOP/index.html" target="_blank"
-                            class="btn-text">Voir le Site <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/SUDOROOTc/OUSSMANE_SHOP" target="_blank" class="icon-link"
-                            aria-label="Voir le code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Projet 4: Diaspora Holding -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/apercu_diaspora_holding.png" alt="Aperçu de Diaspora Holding Livraison">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">Logistique • Web App</div>
-                    <h3>Diaspora Holding Livraison</h3>
-                    <p>Plateforme complète de gestion de livraisons avec suivi en temps réel et rôles utilisateurs
-                        multiples.</p>
-                    <div class="tags">
-                        <span>PHP</span><span>MySQL</span><span>JS</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/SUDOROOTc" target="_blank" class="icon-link"
-                            aria-label="Voir le code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Projet 5: SmartScan -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/appercu_smart_scan.png" alt="Aperçu de SmartScan">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">Data • Automation</div>
-                    <h3>SmartScan</h3>
-                    <p>Outil d'extraction de données via OCR et IA pour automatiser la saisie de bon de livraisons.</p>
-                    <div class="tags">
-                        <span>Python</span><span>OCR</span><span>API</span><span>PHP</span><span>MySQL</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/SUDOROOTc" target="_blank" class="icon-link"
-                            aria-label="Voir le code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Projet 6: Notly -->
-            <article class="projet-card scroll-reveal">
-                <div class="card-image">
-                    <img src="assets/img/apercu_notly.png" alt="Aperçu de Notly">
-                </div>
-                <div class="card-content">
-                    <div class="card-meta">Productivité • PWA</div>
-                    <h3>Notly</h3>
-                    <p>Application de prise de notes mobile-first avec synchronisation offline/online.</p>
-                    <div class="tags">
-                        <span>PWA</span><span>JS</span><span>PHP</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/SUDOROOTc" target="_blank" class="icon-link"
-                            aria-label="Voir le code"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- [NEW] Section Vidéos / Démos -->
-    <section class="videos" id="videos">
-        <div class="section-header">
-            <h2 class="heading text-reveal">Démos & <span class="accent-text">Prototypes</span></h2>
-            <p class="sub-heading text-reveal">Exploration de concepts et applications en cours de développement.</p>
-        </div>
-
-        <div class="video-grid scroll-reveal">
-            <!-- Vidéo 1: SmartScan -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/WkDFqeaoUvM" title="SmartScan AI Demo" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3>SmartScan AI</h3>
-                    <p>Outil d'automatisation via OCR et Intelligence Artificielle pour la saisie de documents.</p>
-                </div>
-            </div>
-
-            <!-- Vidéo 2: Fespaco -->
-            <div class="video-card">
-                <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/bgOnq52TNUg" title="Fespaco App Demo" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <div class="video-info">
-                    <h3>Fespaco</h3>
-                    <p>Application de gestion et de promotion pour le festival de cinéma africain.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Certifications -->
-    <section class="certifications" id="certifications">
-        <div class="section-header">
-            <h2 class="heading text-reveal">Certification & <span class="accent-text">Diplômes</span></h2>
-        </div>
-
-        <div class="certifications-container scroll-reveal">
-            <div class="certif-item">
-                <div class="certif-icon"><i class="fab fa-python"></i></div>
-                <div class="certif-details">
-                    <h3>Développement Python — niveau intermédiaire à avancé</h3>
-                    <p class="certif-source">Udemy • 2024</p>
-                    <a href="assets/img/certification_udemy_python.jpg" target="_blank" class="link-small">Voir le
-                        certificat <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-
-
-            <div class="certif-item">
-                <div class="certif-icon"><i class="fas fa-university"></i></div>
-                <div class="certif-details">
-                    <h3>Licence 3 Génie Informatique</h3>
-                    <p class="certif-source">En cours • 2025</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Contact -->
-    <section class="contact" id="contact">
-        <div class="contact-container scroll-reveal">
-            <div class="contact-text">
-                <h2 class="text-reveal">Parlons de votre prochain projet</h2>
-                <p class="text-reveal">Je suis toujours à l'écoute de nouveaux défis et opportunités de collaboration.</p>
-                <div class="contact-methods">
-                    <div class="method">
-                        <i class="fas fa-envelope"></i>
-                        <span>djoboboukari35@gmail.com</span>
-                    </div>
-                    <div class="method">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Ouagadougou, Burkina Faso</span>
-                    </div>
-                    <div class="method">
-                        <a href="https://wa.me/22666248140" target="_blank" class="whatsapp-link">
-                            <i class="fab fa-whatsapp"></i>
-                            <span>+226 66 24 81 40</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <form action="#" class="contact-form" id="contact-form">
-                <div class="form-group">
-                    <label for="name">Votre Nom</label>
-                    <input type="text" id="name" placeholder="John Compaoré" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" rows="4" placeholder="Bonjour, j'aimerais discuter..." required></textarea>
-                </div>
-                <button type="submit" class="btn primary-btn full-width"><i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp</button>
-            </form>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2025 DJOBO Cherif. Conçu avec passion.</p>
+            <p>&copy; <span id="year">2026</span> DJOBO Cherif. Conçu avec passion.</p>
             <div class="footer-links">
                 <a href="#accueil">Accueil</a>
                 <a href="#projets">Projets</a>
-                <a href="assets/img/CV_DJOBO_Cherif_Amed_V1_FINAL.pdf" target="_blank">Mon CV</a>
+                <a href="assets/pdf/CV_DJOBO_Cherif_Amed.pdf" target="_blank" rel="noopener">Mon CV</a>
             </div>
         </div>
     </footer>
 
-    <script src="script2.js"></script>
+    <script src="script2.js" defer></script>
 </body>
 
 </html>

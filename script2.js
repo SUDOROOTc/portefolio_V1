@@ -1,177 +1,185 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Préférences de l'appareil : pas d'effets de survol sur tactile,
+    // et pas d'animations si l'utilisateur a demandé "réduire les animations".
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const enableFancyEffects = hasFinePointer && !prefersReducedMotion;
+
     // =======================================================
-    // 1. MENU MOBILE
+    // 1. MENU MOBILE (accessible : aria-expanded, touche Échap)
     // =======================================================
     const menuIcon = document.getElementById('menu-icon');
     const navbar = document.getElementById('navbar');
+    const menuIconI = menuIcon.querySelector('i');
 
-    menuIcon.onclick = () => {
-        navbar.classList.toggle('active');
-        const icon = menuIcon.querySelector('i');
-        icon.classList.toggle('fa-bars');
-        icon.classList.toggle('fa-times');
+    const setMenu = (open) => {
+        navbar.classList.toggle('active', open);
+        menuIcon.setAttribute('aria-expanded', String(open));
+        menuIcon.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        menuIconI.classList.toggle('fa-bars', !open);
+        menuIconI.classList.toggle('fa-times', open);
     };
 
+    menuIcon.addEventListener('click', () => setMenu(!navbar.classList.contains('active')));
+
     navbar.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            if (navbar.classList.contains('active')) {
-                navbar.classList.remove('active');
-                const icon = menuIcon.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-times');
-            }
-        });
+        link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navbar.classList.contains('active')) {
+            setMenu(false);
+            menuIcon.focus();
+        }
+    });
+
+    // Fermer le menu en cliquant à l'extérieur
+    document.addEventListener('click', (e) => {
+        if (navbar.classList.contains('active') && !navbar.contains(e.target) && !menuIcon.contains(e.target)) {
+            setMenu(false);
+        }
     });
 
     // =======================================================
-    // 2. NAVIGATION ACTIVE AU SCROLL
+    // 2. LIEN ACTIF AU SCROLL (IntersectionObserver)
+    // Plus léger qu'un écouteur "scroll" : aucun calcul à chaque pixel.
     // =======================================================
-    window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.header .navbar a');
-        const top = window.scrollY;
+    const navLinks = navbar.querySelectorAll('a[href^="#"]');
+    const linkById = new Map();
+    navLinks.forEach(l => linkById.set(l.getAttribute('href').slice(1), l));
 
-        sections.forEach(sec => {
-            const offset = sec.offsetTop - 150;
-            const height = sec.offsetHeight;
-            const id = sec.getAttribute('id');
-            if (top >= offset && top < offset + height) {
-                navLinks.forEach(l => l.classList.remove('active'));
-                const activeLink = document.querySelector(`.header .navbar a[href*=${id}]`);
-                if (activeLink) activeLink.classList.add('active');
-            }
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const link = linkById.get(entry.target.id);
+            if (!link) return;
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
         });
+    }, {
+        // Une section devient "active" quand elle traverse le milieu de l'écran
+        rootMargin: '-45% 0px -50% 0px'
     });
 
+    document.querySelectorAll('section[id]').forEach(sec => sectionObserver.observe(sec));
+
     // =======================================================
-    // 3. HERO TITLE — ANIMATION FADE-IN (CSS)
+    // 3. HERO TITLE — FADE-IN
     // =======================================================
     const heroTitle = document.getElementById('hero-title');
     if (heroTitle) {
-        setTimeout(() => heroTitle.classList.add('visible'), 100);
+        requestAnimationFrame(() => heroTitle.classList.add('visible'));
     }
 
     // =======================================================
-    // 4. TEXT REVEAL AU SCROLL (Intersection Observer)
-    // Tous les éléments avec la classe text-reveal apparaissent
-    // avec un glissement vers le haut au scroll.
+    // 4. APPARITIONS AU SCROLL (text-reveal + scroll-reveal)
     // =======================================================
-    const textRevealObserver = new IntersectionObserver((entries, obs) => {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                obs.unobserve(entry.target);
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+
+            if (el.classList.contains('scroll-reveal')) {
+                if (!prefersReducedMotion) {
+                    // Délai en cascade entre éléments frères (max 0.3s)
+                    const siblings = [...el.parentElement.children].filter(c => c.classList.contains('scroll-reveal'));
+                    const index = Math.max(0, siblings.indexOf(el));
+                    el.style.transitionDelay = `${Math.min(index * 0.08, 0.3)}s`;
+                }
+                // Une fois apparu, on retire la classe : les survols retrouvent leur propre transition
+                const done = () => {
+                    el.style.transitionDelay = '';
+                    el.classList.remove('scroll-reveal');
+                };
+                el.addEventListener('transitionend', (ev) => { if (ev.propertyName === 'opacity') done(); }, { once: false });
+                setTimeout(done, 1400); // filet de sécurité
             }
-        });
-    }, { threshold: 0.2 });
 
-    document.querySelectorAll('.text-reveal').forEach(el => textRevealObserver.observe(el));
+            el.classList.add('visible');
+            obs.unobserve(el);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.text-reveal, .scroll-reveal').forEach(el => revealObserver.observe(el));
 
     // =======================================================
-    // 5. FADE-IN UP AU SCROLL (Intersection Observer)
+    // 5. BOUTONS MAGNÉTIQUES (souris uniquement)
     // =======================================================
-    const fadeUpElements = document.querySelectorAll('.scroll-reveal');
+    const MAGNETIC_STRENGTH = 0.25;  // ← Force d'attraction (0 = aucune, 1 = max)
 
-    const fadeObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // Délai en cascade selon l'index dans le parent
-                const siblings = [...entry.target.parentElement.children];
-                const index = siblings.indexOf(entry.target);
-                entry.target.style.transitionDelay = `${index * 0.08}s`;
+    if (enableFancyEffects) {
+        document.querySelectorAll('[data-magnetic]').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const deltaX = (e.clientX - (rect.left + rect.width / 2)) * MAGNETIC_STRENGTH;
+                const deltaY = (e.clientY - (rect.top + rect.height / 2)) * MAGNETIC_STRENGTH;
+                btn.style.transition = 'transform 0.15s ease-out';
+                btn.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+            });
 
-                entry.target.classList.add('visible');
-                obs.unobserve(entry.target);
-            }
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                btn.style.transform = '';
+            });
         });
-    }, {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.12          // ← Modifier ici le % visible avant déclenchement (0 à 1)
-    });
-
-    fadeUpElements.forEach(el => fadeObserver.observe(el));
+    }
 
     // =======================================================
-    // 5. MAGNETIC BUTTONS
-    // Ajoute l'attribut data-magnetic sur n'importe quel bouton/lien.
-    // Le bouton est attiré vers le curseur dans un rayon de proximité.
-    // Modifier `strength` pour la force d'attraction (défaut: 0.4)
-    // Modifier `radius` pour le rayon de détection en px (défaut: 80)
+    // 6. TILT 3D SUR LES CARTES PROJETS (souris uniquement)
+    // Calcul limité à une fois par frame (requestAnimationFrame) = fluide.
     // =======================================================
-    const MAGNETIC_STRENGTH = 0.4;  // ← Force d'attraction (0 = aucune, 1 = max)
-    const MAGNETIC_RADIUS   = 80;   // ← Rayon de détection en pixels
+    const MAX_TILT = 5;        // ← Degrés max d'inclinaison (doux pour rester lisible)
+    const SCALE = 1.015;       // ← Zoom au survol
+    const PERSPECTIVE = 1000;  // ← Profondeur 3D
 
-    document.querySelectorAll('[data-magnetic]').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            const deltaX = (e.clientX - centerX) * MAGNETIC_STRENGTH;
-            const deltaY = (e.clientY - centerY) * MAGNETIC_STRENGTH;
+    if (enableFancyEffects) {
+        document.querySelectorAll('.projet-card').forEach(card => {
+            const tilt = MAX_TILT;
+            let frame = null;
 
-            btn.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+            card.addEventListener('mousemove', (e) => {
+                if (frame) return;
+                frame = requestAnimationFrame(() => {
+                    frame = null;
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transition = 'transform 0.12s ease-out, box-shadow 0.4s ease';
+                    card.style.transform =
+                        `perspective(${PERSPECTIVE}px) rotateX(${-y * tilt}deg) rotateY(${x * tilt}deg) scale(${SCALE})`;
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (frame) { cancelAnimationFrame(frame); frame = null; }
+                card.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease';
+                card.style.transform = '';
+            });
         });
-
-        btn.addEventListener('mouseleave', () => {
-            // Retour en douceur à la position initiale
-            btn.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
-            btn.style.transform = 'translate(0, 0)';
-            setTimeout(() => { btn.style.transition = ''; }, 500);
-        });
-    });
-
-    // =======================================================
-    // 6. TILT 3D SUR LES CARTES PROJETS (JS pur)
-    // Modifier `MAX_TILT` pour la force d'inclinaison en degrés (défaut: 12)
-    // Modifier `SCALE` pour le zoom au survol (défaut: 1.04)
-    // Modifier `PERSPECTIVE` pour la profondeur 3D en px (défaut: 800)
-    // =======================================================
-    const MAX_TILT   = 12;    // ← Degrés max d'inclinaison
-    const SCALE      = 1.04;  // ← Zoom au survol
-    const PERSPECTIVE = 800;  // ← Profondeur 3D (plus petit = plus prononcé)
-
-    document.querySelectorAll('.projet-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            // Position relative de la souris dans la carte (de -0.5 à 0.5)
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-            const rotateX = -y * MAX_TILT;  // Axe X inversé pour effet naturel
-            const rotateY =  x * MAX_TILT;
-
-            card.style.transition = 'transform 0.1s ease';
-            card.style.transform = `perspective(${PERSPECTIVE}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${SCALE})`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            // Retour fluide à plat
-            card.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)';
-            card.style.transform = `perspective(${PERSPECTIVE}px) rotateX(0deg) rotateY(0deg) scale(1)`;
-        });
-    });
+    }
 
     // =======================================================
     // 7. FORMULAIRE DE CONTACT -> WHATSAPP
-    // Quand quelqu'un soumet le formulaire, WhatsApp s'ouvre
-    // avec un message prérempli contenant ses infos.
     // =======================================================
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const nom     = document.getElementById('name').value.trim();
+            const nom = document.getElementById('name').value.trim();
             const message = document.getElementById('message').value.trim();
+            const texte = `Bonjour Cherif ! 👋\n\n*Nom :* ${nom}\n\n*Message :*\n${message}`;
 
-            const texte = `Bonjour Cherif ! 👋%0A%0A*Nom :* ${encodeURIComponent(nom)}%0A%0A*Message :*%0A${encodeURIComponent(message)}`;
-
-            window.open(`https://wa.me/22666248140?text=${texte}`, '_blank');
-
+            window.open(`https://wa.me/22666248140?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
             contactForm.reset();
         });
     }
+
+    // =======================================================
+    // 8. ANNÉE DU FOOTER (toujours à jour)
+    // =======================================================
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 
 });
